@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "pnpm run --filter site dev",
     "assemble": "pnpm -r build && node scripts/assemble.mjs",
+    "build": "pnpm assemble",
     "format": "biome check --write"
   },
   "devDependencies": {
