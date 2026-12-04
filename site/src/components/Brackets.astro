@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import clsx from "clsx";
+
+interface Props {
+  show?: "always" | "hover" | "never";
+  class?: HTMLAttributes<"span">["class"];
+}
+
+const { show = "never", class: className } = Astro.props;
+
+const visibility = {
+  always: clsx("visible"),
+  hover: clsx("text-muted invisible peer-hover:visible"),
+  never: clsx("invisible"),
+}[show];
+---
+
+<span class:list={["inline-flex", className]}>
+  <span class="peer order-2 *:focus-visible:outline-hidden"><slot /></span>
+
+  <span
+    aria-hidden="true"
+    class:list={["order-1 hidden font-mono select-none sm:inline", visibility]}
+  >
+    [&nbsp;
+  </span>
+
+  <span
+    aria-hidden="true"
+    class:list={["order-3 hidden font-mono select-none sm:inline", visibility]}
+  >
+    &nbsp;]
+  </span>
+</span>

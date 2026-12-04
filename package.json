@@ -1,40 +1,13 @@
 {
-  "name": "me",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "astro": "astro",
-    "generate-types": "wrangler types",
-    "format:write": "prettier --write .",
-    "format:check": "prettier --check .",
-    "sharp": "sharp -i src/assets/photos/tif/*.tif -o src/assets/photos/jpg -f jpeg -q 90 --mozjpeg --chromaSubsampling 4:4:4 resize 4000 4000 --fit inside --withoutEnlargement"
-  },
-  "dependencies": {
-    "@lucide/astro": "^1.18.0",
-    "@spotify/web-api-ts-sdk": "^1.2.0",
-    "rehype-external-links": "^3.0.0"
+    "dev": "pnpm run --filter site dev",
+    "assemble": "pnpm -r build && node scripts/assemble.mjs",
+    "format": "biome check --write"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.11",
-    "@astrojs/cloudflare": "14.4.1",
-    "@astrojs/markdown-remark": "7.3.3",
-    "@astrojs/ts-plugin": "1.10.12",
-    "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.0",
-    "astro": "7.4.1",
-    "prettier": "3.8.4",
-    "prettier-plugin-astro": "0.14.1",
-    "prettier-plugin-tailwindcss": "0.8.0",
-    "sharp-cli": "^6.1.0",
-    "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.151.1"
+    "@biomejs/biome": "catalog:",
+    "typescript": "catalog:"
   }
 }

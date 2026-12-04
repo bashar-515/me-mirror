@@ -1,0 +1,71 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  footer?: boolean;
+}
+
+const { title, description, footer } = Astro.props;
+---
+
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title ? `bashar | ${title}` : "bashar"}</title>
+
+    <script is:inline>
+    function applyTheme() {
+      let theme = window.theme;
+
+      try {
+        theme = localStorage.theme;
+      } catch {}
+
+      document.documentElement.classList.toggle(
+        "dark",
+        theme === "dark" ||
+          (theme !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches),
+      );
+    }
+
+    applyTheme();
+
+    document.addEventListener("astro:after-swap", applyTheme);
+
+    addEventListener("pageshow", (event) => event.persisted && applyTheme());
+    addEventListener("storage", applyTheme);
+
+    // Safari < 14 can't listen for system theme changes
+    // it updates on reload instead
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener(
+        "change",
+        applyTheme,
+      );
+    } catch {}
+    </script>
+
+    <ClientRouter />
+
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="data:,">
+    <meta name="generator" content={Astro.generator}>
+  </head>
+
+  <body class="min-w-fit">
+    <Header />
+
+    <main class="min-h-screen p-8 sm:p-9">
+      <slot />
+    </main>
+
+    {footer && <Footer />}
+  </body>
+</html>

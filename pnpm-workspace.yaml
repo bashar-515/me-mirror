@@ -1,9 +1,15 @@
-allowBuilds:
-  esbuild: true
-  sharp: true
-  workerd: true
-minimumReleaseAgeExclude:
-  - '@astrojs/cloudflare@14.2.4 || 14.4.1'
-  - '@astrojs/markdown-satteri@0.3.8'
-  - astro@7.2.6 || 7.4.1
-  - '@astrojs/check@0.9.11'
+packages:
+  - site
+  - apps/*
+  - packages/*
+
+catalogMode: strict
+
+catalog:
+  "@biomejs/biome": 2.6.9
+  "@tailwindcss/vite": ^4.3.5
+  "@types/node": ^26.6.11
+  astro: ^7.4.13
+  clsx: ^2.1.1
+  tailwindcss: ^4.3.5
+  typescript: ^6.0.3

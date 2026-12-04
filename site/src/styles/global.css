@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  /* follows the system theme when javascript is off */
+  /* users of old browsers lacking the requisite media query and some script blockers always get the light theme */
+  @media (scripting: none) and (prefers-color-scheme: dark) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-muted: var(--muted);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --muted: var(--color-gray-400);
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --muted: var(--color-gray-600);
+  }
+}

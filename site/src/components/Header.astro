@@ -1,0 +1,99 @@
+---
+import Brackets from "./Brackets.astro";
+import ExternalAnchor from "./ExternalAnchor.astro";
+
+const links = [
+  { href: "/", slot: "index", hideOnMobile: true },
+  { href: "/gallery/", slot: "gallery" },
+];
+
+const themeToggleAriaLabel = "Toggle theme";
+---
+
+<header
+  class="sticky top-0 flex items-center gap-8 border-t border-b border-t-transparent bg-[Canvas] px-8 py-4 sm:gap-15 sm:px-9 sm:py-3"
+>
+  <a
+    href="/"
+    aria-current={Astro.url.pathname === "/" ? "page" : undefined}
+    aria-label="Bashar"
+    class="font-mono text-2xl hover:italic focus-visible:italic focus-visible:outline-hidden max-sm:aria-[current=page]:italic"
+  >
+    <span class="sm:hidden">bshr</span>
+    <span class="hidden sm:inline">bashar</span></a
+  >
+
+  <nav class="ml-auto">
+    <ul class="flex gap-1">
+      {links.map(({ href, slot, hideOnMobile }) => {
+        const isActive = href === Astro.url.pathname;
+
+        return (
+          <li class:list={[hideOnMobile && "hidden sm:block"]}>
+            <Brackets show={isActive ? "always" : "hover"}>
+              <a
+                href={href}
+                class="inline-block font-serif focus-visible:-skew-x-10 max-sm:hover:-skew-x-10 max-sm:aria-[current=page]:-skew-x-10"
+                aria-current={isActive ? "page" : undefined}
+              >
+                {slot}
+              </a>
+            </Brackets>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div
+    aria-hidden="true"
+    class="w-px shrink-0 self-stretch bg-current sm:hidden noscript:hidden"
+  ></div>
+
+  <div class="flex gap-1">
+    {/* hidden when javascript is off */}
+    {/* users of old browsers lacking the requisite media query and some script blockers will still see it, but it will be non-functioning */}
+    <Brackets class="noscript:hidden">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label={themeToggleAriaLabel}
+        title={themeToggleAriaLabel}
+        class="hover:text-muted focus-visible:text-muted"
+      >
+        <span
+          class="font-serif before:content-['◐'] dark:before:content-['◑']"
+        ></span>
+      </button>
+    </Brackets>
+
+    <div class="hidden sm:block">
+      <Brackets>
+        <ExternalAnchor
+          href="https://codeberg.org/bashar-515/me"
+          label="Source code"
+          class="hover:text-muted focus-visible:text-muted"
+          ><span class="font-serif whitespace-nowrap select-none"
+            >&lt;/&gt;</span
+          >
+        </ExternalAnchor>
+      </Brackets>
+    </div>
+  </div>
+</header>
+
+<script>
+document.addEventListener("astro:page-load", () => {
+  document
+    .querySelector<HTMLButtonElement>("[data-theme-toggle]")
+    ?.addEventListener("click", () => {
+      window.theme = document.documentElement.classList.toggle("dark")
+        ? "dark"
+        : "light";
+
+      try {
+        localStorage.theme = window.theme;
+      } catch {}
+    });
+});
+</script>

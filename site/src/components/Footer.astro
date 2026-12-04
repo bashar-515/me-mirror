@@ -1,0 +1,43 @@
+---
+import ExternalAnchor from "./ExternalAnchor.astro";
+
+const links = [
+  { href: "https://boxd.it/4NAk7", label: "Letterboxd", slot: "letterboxd" },
+  {
+    href: "https://www.discogs.com/user/basharr/collection",
+    label: "Discogs",
+    slot: "discogs",
+  },
+  {
+    href: "https://codeberg.org/bashar-515",
+    label: "Codeberg",
+    slot: "codeberg",
+  },
+  { href: "https://github.com/bashar-515", label: "Github", slot: "github" },
+  {
+    href: "https://www.linkedin.com/in/bashareid/",
+    label: "Linkedin",
+    slot: "linkedin",
+  },
+];
+---
+
+<footer
+  class="mx-8 flex flex-col-reverse border-t border-b border-b-transparent py-1 sm:mx-6 sm:flex-row sm:px-3"
+>
+  <p class="mr-auto font-serif text-xs italic">thanks for stopping by :)</p>
+
+  <div class="flex flex-wrap gap-x-2">
+    {links.map(({ href, label, slot }) => {
+      return (
+        <ExternalAnchor
+          href={href}
+          label={label}
+          class="text-sm hover:underline active:underline"
+        >
+          {slot}
+        </ExternalAnchor>
+      );
+    })}
+  </div>
+</footer>

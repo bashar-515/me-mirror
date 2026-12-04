@@ -1,0 +1,36 @@
+---
+import ExternalAnchor from "../components/ExternalAnchor.astro";
+import Layout from "../layouts/Layout.astro";
+
+const links = [
+  { href: "https://beesho.net/", label: "Beesho", slot: "beesho.net" },
+  { href: "https://notch.ink/", label: "Notch", slot: "notch.ink" },
+  {
+    href: "https://banterbooth.io",
+    label: "Banterbooth",
+    slot: "banterbooth.io",
+  },
+  { href: "https://lanchess.gg", label: "Lanchess", slot: "lanchess.gg" },
+];
+---
+
+<Layout title="index" description="my personal site." footer>
+  <div class="mx-auto max-w-prose">
+    {/* biome-ignore lint/a11y/noRedundantRoles: safari requires role attribute with "none" list style (applied by tailwind's preflight) */}
+    <ul role="list" class="flex flex-col">
+      {links.map(({ href, label, slot }) => {
+        return (
+          <li>
+            <ExternalAnchor
+              href={href}
+              label={label}
+              class="underline hover:no-underline active:no-underline"
+            >
+              {slot}
+            </ExternalAnchor>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Layout>
