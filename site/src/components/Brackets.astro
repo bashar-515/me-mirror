@@ -10,7 +10,7 @@ const { showOnHover = false } = Astro.props;
 const bracketClass = clsx(
   "invisible font-mono select-none peer-has-[[aria-current=page]]:visible",
   {
-    "peer-hover:visible peer-has-focus-visible:visible": showOnHover,
+    "peer-hover:visible": showOnHover,
   },
 );
 ---
