@@ -28,7 +28,7 @@ const { title, description } = Astro.props;
       document.documentElement.classList.toggle(
         "dark",
         theme === "dark" ||
-          (theme === undefined &&
+          (theme !== "light" &&
             window.matchMedia("(prefers-color-scheme: dark)").matches),
       );
     }
