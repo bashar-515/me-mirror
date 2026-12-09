@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { description, previewTitle, footer } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en" transition:animate="none">
@@ -24,7 +26,7 @@ const { description, previewTitle, footer } = Astro.props;
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="bashar">
     <meta name="twitter:card" content="summary">
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+    <meta property="og:url" content={url}>
 
     <script is:inline>
     {
@@ -64,6 +66,7 @@ const { description, previewTitle, footer } = Astro.props;
     <ClientRouter />
 
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={url}>
     <link rel="icon" href="data:,">
     <meta name="generator" content={Astro.generator}>
   </head>
