@@ -71,8 +71,13 @@ const sizes = [
   description="things I've made."
   previewTitle="bashar's gallery"
 >
+  <script is:inline>
+  document.documentElement.classList.add("js");
+  </script>
+
   <div
-    class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+    data-gallery
+    class="grid grid-cols-1 gap-12 in-[.js]:invisible sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
     {[...photos, ...videos, ...apps]
       .map((item) => ({ item, key: Math.random() }))
@@ -114,4 +119,16 @@ const sizes = [
         </a>
       ))}
   </div>
+
+  <script is:inline>
+  {
+    const gallery = document.querySelector("[data-gallery]");
+
+    for (let i = gallery.children.length; i > 0; i--) {
+      gallery.append(gallery.children[Math.floor(Math.random() * i)]);
+    }
+
+    document.documentElement.classList.remove("js");
+  }
+  </script>
 </Layout>
