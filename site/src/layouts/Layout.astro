@@ -40,10 +40,14 @@ const { title, description } = Astro.props;
     addEventListener("pageshow", (event) => event.persisted && applyTheme());
     addEventListener("storage", applyTheme);
 
-    matchMedia("(prefers-color-scheme: dark)").addEventListener(
-      "change",
-      applyTheme,
-    );
+    // Safari < 14 can't listen for system theme changes
+    // it updates on reload instead
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener(
+        "change",
+        applyTheme,
+      );
+    } catch {}
     </script>
 
     <ClientRouter />
