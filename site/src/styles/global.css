@@ -12,12 +12,18 @@
   }
 }
 
+@theme inline {
+  --color-muted: var(--muted);
+}
+
 @layer base {
   :root {
     color-scheme: light;
+    --muted: var(--color-gray-400);
   }
 
   :root.dark {
     color-scheme: dark;
+    --muted: var(--color-gray-600);
   }
 }
