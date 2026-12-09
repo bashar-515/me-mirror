@@ -71,19 +71,8 @@ const themeToggleAriaLabel = "Toggle theme";
 document.addEventListener("astro:page-load", () => {
   document
     .querySelector<HTMLButtonElement>("[data-theme-toggle]")
-    ?.addEventListener("click", (event) => {
-      document.documentElement.classList.toggle("system", event.altKey);
-
-      if (event.altKey) {
-        localStorage.removeItem("theme");
-
-        document.documentElement.classList.toggle(
-          "dark",
-          window.matchMedia("(prefers-color-scheme: dark)").matches,
-        );
-
-        return;
-      }
+    ?.addEventListener("click", () => {
+      document.documentElement.classList.remove("system");
 
       localStorage.theme = document.documentElement.classList.toggle("dark")
         ? "dark"
