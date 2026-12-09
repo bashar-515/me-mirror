@@ -9,7 +9,7 @@ const navLinks = [
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
-const themeToggleAriaLabel = "Dark mode";
+const themeToggleAriaLabel = "Toggle theme";
 ---
 
 <header
@@ -45,8 +45,8 @@ const themeToggleAriaLabel = "Dark mode";
     <Brackets>
       <button
         type="button"
+        data-theme-toggle
         aria-label={themeToggleAriaLabel}
-        aria-pressed="false"
         title={themeToggleAriaLabel}
         class="hover:text-gray-400 focus-visible:text-gray-400"
       >
@@ -66,3 +66,26 @@ const themeToggleAriaLabel = "Dark mode";
     </Brackets>
   </div>
 </header>
+
+<script>
+document.addEventListener("astro:page-load", () => {
+  document
+    .querySelector<HTMLButtonElement>("[data-theme-toggle]")
+    ?.addEventListener("click", (event) => {
+      if (event.altKey) {
+        localStorage.removeItem("theme");
+
+        document.documentElement.classList.toggle(
+          "dark",
+          window.matchMedia("(prefers-color-scheme: dark)").matches,
+        );
+
+        return;
+      }
+
+      localStorage.theme = document.documentElement.classList.toggle("dark")
+        ? "dark"
+        : "light";
+    });
+});
+</script>

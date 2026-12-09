@@ -27,6 +27,11 @@ const { title, description } = Astro.props;
 
     applyTheme();
     document.addEventListener("astro:after-swap", applyTheme);
+
+    matchMedia("(prefers-color-scheme: dark)").addEventListener(
+      "change",
+      applyTheme,
+    );
     </script>
 
     <meta charset="utf-8">
