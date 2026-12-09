@@ -1,0 +1,60 @@
+---
+import Brackets from "./Brackets.astro";
+import ExternalAnchor from "./ExternalAnchor.astro";
+
+const navLinks = [
+  { href: "/", label: "index" },
+  { href: "/gallery", label: "gallery" },
+];
+---
+
+<header
+  class="px-9 py-3 border-b border-t border-t-transparent flex items-center gap-15"
+>
+  <a
+    href="/"
+    class="text-2xl font-mono hover:italic focus-visible:italic focus-visible:outline-hidden"
+    >bashar</a
+  >
+
+  <nav class="ml-auto">
+    <ul class="flex gap-1">
+      {navLinks.map(({ href, label }) => {
+        return (
+          <li>
+            <Brackets showOnHover>
+              <a href={href} class="font-serif">
+                {label}
+              </a>
+            </Brackets>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="flex gap-1">
+    <Brackets>
+      <button
+        type="button"
+        class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden"
+      >
+        <span
+          class="before:content-['◐'] dark:before:content-['◑'] font-serif"
+        ></span>
+      </button>
+    </Brackets>
+
+    <Brackets>
+      <ExternalAnchor
+        href="https://codeberg.org/bashar-515/me"
+        label="Source code"
+        class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden"
+        ><span
+          class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden font-serif"
+          >&lt;/&gt;</span
+        >
+      </ExternalAnchor>
+    </Brackets>
+  </div>
+</header>
