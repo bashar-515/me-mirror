@@ -10,3 +10,8 @@ const path = rest.join("/");
 
 export const base = path ? `/${path}/` : "/";
 export const site = "https://beesho.net";
+
+export const title = (pathname: string) => {
+  const page = pathname.split("/").filter(Boolean).at(-1);
+  return page ? `bashar | ${page}` : "bashar";
+};

@@ -1,24 +1,24 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { title } from "@me/paths";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 
 interface Props {
-  title?: string;
   description?: string;
   previewTitle: string;
   footer?: boolean;
 }
 
-const { title, description, previewTitle, footer } = Astro.props;
+const { description, previewTitle, footer } = Astro.props;
 ---
 
 <html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title ? `bashar | ${title}` : "bashar"}</title>
+    <title>{title(Astro.url.pathname)}</title>
     {previewTitle && <meta property="og:title" content={previewTitle} />}
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website">
