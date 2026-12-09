@@ -1,16 +1,13 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-
 interface Props {
   href: string;
   label: string;
-  class?: HTMLAttributes<"a">["class"];
 }
 
-const { href, label, class: className } = Astro.props;
+const { href, label } = Astro.props;
 ---
 
-<a href={href} target="_blank" rel="noopener" class:list={[className]}>
+<a href={href} target="_blank" rel="noopener">
   <span class="sr-only">{label} (opens in new tab)</span>
   <span aria-hidden="true"><slot /></span>
 </a>
