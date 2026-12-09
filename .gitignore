@@ -25,3 +25,5 @@ pnpm-debug.log*
 
 site/public/*.jpg
 site/public/*.mp4
+
+.wrangler/
