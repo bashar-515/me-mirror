@@ -73,7 +73,7 @@ const sizes = [
 
   <div
     data-gallery
-    class="grid grid-cols-1 gap-12 in-[.js]:invisible sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+    class="grid grid-cols-1 gap-12 select-none in-[.js]:invisible sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
     {[...photos, ...videos, ...apps]
       .map((item) => ({ item, key: Math.random() }))

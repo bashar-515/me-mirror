@@ -27,4 +27,8 @@
     color-scheme: dark;
     --muted: var(--color-gray-600);
   }
+
+  .astro-route-announcer {
+    user-select: none;
+  }
 }
