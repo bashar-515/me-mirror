@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { href, label, class: className } = Astro.props;
+
+const ariaLabel = `${label} (opens in new tab)`;
 ---
 
 <!-- biome-ignore lint/a11y/useAnchorContent: aria-label provides screen reader accessible content -->
@@ -15,7 +17,8 @@ const { href, label, class: className } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener"
-  aria-label={`${label} (opens in new tab)`}
+  aria-label={ariaLabel}
+  title={ariaLabel}
   class:list={[className]}
 >
   <slot />

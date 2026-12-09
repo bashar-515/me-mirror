@@ -8,6 +8,8 @@ const navLinks = [
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const themeToggleAriaLabel = "Dark mode";
 ---
 
 <header
@@ -43,8 +45,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     <Brackets>
       <button
         type="button"
-        aria-label="Dark mode"
+        aria-label={themeToggleAriaLabel}
         aria-pressed="false"
+        title={themeToggleAriaLabel}
         class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden"
       >
         <span
