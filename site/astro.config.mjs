@@ -1,11 +1,14 @@
 // @ts-check
+import { readdirSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
 import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-const hello = process.env.PORTLESS_URL_HELLO_ME;
+const apps = readdirSync("../apps", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,12 +16,23 @@ export default defineConfig({
   base,
   trailingSlash: "always",
   vite: {
-    plugins: [tailwindcss()],
-    server: {
-      proxy: hello
-        ? { "/hello": { target: hello, changeOrigin: true, ws: true } }
-        : undefined,
-    },
+    plugins: [
+      tailwindcss(),
+      {
+        name: "redirect-apps",
+        configureServer(server) {
+          for (const app of apps) {
+            const origin = process.env[`PORTLESS_URL_${app.toUpperCase()}_ME`];
+
+            if (!origin) continue;
+            server.middlewares.use(`/${app}`, (req, res) => {
+              res.writeHead(302, { Location: `${origin}${req.originalUrl}` });
+              res.end();
+            });
+          }
+        },
+      },
+    ],
   },
   integrations: [
     {
