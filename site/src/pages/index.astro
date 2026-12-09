@@ -1,5 +1,24 @@
 ---
+import ExternalAnchor from "../components/ExternalAnchor.astro";
 import Layout from "../layouts/Layout.astro";
+
+const links = [
+  { href: "", label: "", slot: "notch.ink" },
+  { href: "", label: "", slot: "beesho.net" },
+  { href: "", label: "", slot: "lanchess.gg" },
+];
 ---
 
-<Layout title="index" description="my personal site." />
+<Layout title="index" description="my personal site.">
+  <ul class="flex flex-col">
+    {links.map(({ href, label, slot }) => {
+      return (
+        <li>
+          <ExternalAnchor href={href} label={label}>
+            {slot}
+          </ExternalAnchor>
+        </li>
+      );
+    })}
+  </ul>
+</Layout>
