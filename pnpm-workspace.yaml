@@ -3,10 +3,10 @@ packages:
   - apps/*
   - packages/*
 
+catalogMode: strict
+
 catalog:
   "@biomejs/biome": 2.6.9
   "@types/node": ^26.6.11
   astro: ^7.4.13
   typescript: ^6.0.3
-
-catalogMode: strict
