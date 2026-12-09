@@ -2,9 +2,9 @@
 import Brackets from "./Brackets.astro";
 import ExternalAnchor from "./ExternalAnchor.astro";
 
-const navLinks = [
-  { href: "/", label: "index", hideOnMobile: true },
-  { href: "/gallery/", label: "gallery" },
+const links = [
+  { href: "/", slot: "index", hideOnMobile: true },
+  { href: "/gallery/", slot: "gallery" },
 ];
 
 const themeToggleAriaLabel = "Toggle theme";
@@ -22,7 +22,7 @@ const themeToggleAriaLabel = "Toggle theme";
 
   <nav class="ml-auto">
     <ul class="flex gap-1">
-      {navLinks.map(({ href, label, hideOnMobile }) => {
+      {links.map(({ href, slot, hideOnMobile }) => {
         const isActive = href === Astro.url.pathname;
 
         return (
@@ -33,7 +33,7 @@ const themeToggleAriaLabel = "Toggle theme";
                 class="inline-block font-serif focus-visible:-skew-x-10 max-sm:hover:-skew-x-10 max-sm:aria-[current=page]:-skew-x-10"
                 aria-current={isActive ? "page" : undefined}
               >
-                {label}
+                {slot}
               </a>
             </Brackets>
           </li>
