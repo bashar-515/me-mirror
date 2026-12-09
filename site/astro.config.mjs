@@ -1,12 +1,12 @@
 // @ts-check
 import { cp } from "node:fs/promises";
-import { base } from "@me/paths";
+import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://beesho.net",
+  site,
   base,
   vite: { plugins: [tailwindcss()] },
   trailingSlash: "always",

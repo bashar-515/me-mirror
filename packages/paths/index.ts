@@ -9,3 +9,4 @@ const [, ...rest] = relative(
 const path = rest.join("/");
 
 export const base = path ? `/${path}/` : "/";
+export const site = "https://beesho.net";

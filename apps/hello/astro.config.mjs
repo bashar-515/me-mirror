@@ -1,11 +1,11 @@
 // @ts-check
-import { base } from "@me/paths";
+import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://beesho.net",
+  site,
   base,
   trailingSlash: "always",
   vite: { plugins: [tailwindcss()] },
