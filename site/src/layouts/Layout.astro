@@ -2,6 +2,12 @@
 import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
 ---
 
 <html lang="en" transition:animate="none">
@@ -12,7 +18,7 @@ import "../styles/global.css";
     <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content={Astro.generator}>
-    <title>bashar</title>
+    <title>{title ? `bashar | ${title}` : "bashar"}</title>
   </head>
 
   <body>
