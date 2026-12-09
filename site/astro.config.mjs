@@ -8,8 +8,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site,
   base,
-  vite: { plugins: [tailwindcss()] },
   trailingSlash: "always",
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     {
       name: "copy-media",
