@@ -74,9 +74,13 @@ document.addEventListener("astro:page-load", () => {
     ?.addEventListener("click", () => {
       document.documentElement.classList.remove("system");
 
-      localStorage.theme = document.documentElement.classList.toggle("dark")
+      window.theme = document.documentElement.classList.toggle("dark")
         ? "dark"
         : "light";
+
+      try {
+        localStorage.theme = window.theme;
+      } catch {}
     });
 });
 </script>

@@ -17,17 +17,20 @@ const { title, description } = Astro.props;
 
     <script is:inline>
     function applyTheme() {
+      let theme = window.theme;
+
+      try {
+        theme = localStorage.theme;
+      } catch {}
+
       document.documentElement.classList.toggle(
         "dark",
-        localStorage.theme === "dark" ||
-          (!("theme" in localStorage) &&
+        theme === "dark" ||
+          (theme === undefined &&
             window.matchMedia("(prefers-color-scheme: dark)").matches),
       );
 
-      document.documentElement.classList.toggle(
-        "system",
-        !("theme" in localStorage),
-      );
+      document.documentElement.classList.toggle("system", theme === undefined);
     }
 
     applyTheme();
