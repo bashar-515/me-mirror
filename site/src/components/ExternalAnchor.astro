@@ -1,11 +1,13 @@
 ---
 interface Props {
   href: string;
+  label: string;
 }
 
-const { href } = Astro.props;
+const { href, label } = Astro.props;
 ---
 
 <a href={href} target="_blank" rel="noopener">
-  <slot />
+  <span class="sr-only">{label} (opens in new tab)</span>
+  <span aria-hidden="true"><slot /></span>
 </a>
