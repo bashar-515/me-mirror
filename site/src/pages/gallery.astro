@@ -5,7 +5,7 @@ import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import clsx from "clsx";
 import Layout from "../layouts/Layout.astro";
 
-type Media =
+type Thumbnail =
   | { type: "photo"; src: ImageMetadata; href: string }
   | { type: "video"; src: string; href: string }
   | { type: "app"; App: AstroComponentFactory; href: string };
@@ -16,7 +16,11 @@ const photos = Object.entries(
     import: "default",
   }),
 ).map(
-  ([path, src]): Media => ({ type: "photo", src, href: `/${basename(path)}` }),
+  ([path, src]): Thumbnail => ({
+    type: "photo",
+    src,
+    href: `/${basename(path)}`,
+  }),
 );
 
 const videos = Object.entries(
@@ -26,7 +30,11 @@ const videos = Object.entries(
     import: "default",
   }),
 ).map(
-  ([path, src]): Media => ({ type: "video", src, href: `/${basename(path)}` }),
+  ([path, src]): Thumbnail => ({
+    type: "video",
+    src,
+    href: `/${basename(path)}`,
+  }),
 );
 
 const apps = Object.entries(
@@ -35,19 +43,14 @@ const apps = Object.entries(
     import: "default",
   }),
 ).map(
-  ([path, App]): Media => ({
+  ([path, App]): Thumbnail => ({
     type: "app",
     App,
     href: `/${path.split("/").at(-3)}/`,
   }),
 );
 
-const media = [...photos, ...videos, ...apps]
-  .map((item) => ({ item, key: Math.random() }))
-  .toSorted((a, b) => a.key - b.key)
-  .map(({ item }) => item);
-
-const mediaClass =
+const className =
   "w-full hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
 
 const sizes = [
@@ -71,40 +74,44 @@ const sizes = [
   <div
     class="grid grid-cols-1 sm:grid-cols-2 sm:gap-12 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
-    {media.map((item) => (
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener"
-        class="group pointer-events-none block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
-      >
-        {item.type === "photo" ? (
-          <Image
-            src={item.src}
-            alt=""
-            layout="full-width"
-            {sizes}
-            class={clsx(
-              mediaClass,
-              item.src.height > item.src.width && "sm:h-full sm:w-auto",
-            )}
-          />
-        ) : item.type === "app" ? (
-          <div class:list={[mediaClass, "aspect-video"]}>
-            <item.App />
-          </div>
-        ) : (
-          <video
-            src={item.src}
-            autoplay
-            muted
-            loop
-            playsinline
-            tabindex="-1"
-            class:list={[mediaClass, "aspect-video"]}
-          />
-        )}
-      </a>
-    ))}
+    {[...photos, ...videos, ...apps]
+      .map((item) => ({ item, key: Math.random() }))
+      .toSorted((a, b) => a.key - b.key)
+      .map(({ item }) => item)
+      .map((item) => (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener"
+          class="group pointer-events-none block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
+        >
+          {item.type === "photo" ? (
+            <Image
+              src={item.src}
+              alt=""
+              layout="full-width"
+              {sizes}
+              class={clsx(
+                className,
+                item.src.height > item.src.width && "sm:h-full sm:w-auto",
+              )}
+            />
+          ) : item.type === "app" ? (
+            <div class:list={[className, "aspect-video"]}>
+              <item.App />
+            </div>
+          ) : (
+            <video
+              src={item.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              tabindex="-1"
+              class:list={[className, "aspect-video"]}
+            />
+          )}
+        </a>
+      ))}
   </div>
 </Layout>
