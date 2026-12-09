@@ -11,14 +11,16 @@ import "../styles/global.css";
     <title>bashar</title>
   </head>
 
-  <body class="flex flex-col min-h-svh">
-    <header class="sticky top-0 border">
-      <span>bashar</span>
-    </header>
+  <body>
+    <div class="flex flex-col min-h-svh">
+      <header class="border">
+        <span>bashar</span>
+      </header>
 
-    <main class="flex-1">
-      <slot />
-    </main>
+      <main class="flex-1">
+        <slot />
+      </main>
+    </div>
 
     <footer class="border">
       <span>foo bar baz</span>
