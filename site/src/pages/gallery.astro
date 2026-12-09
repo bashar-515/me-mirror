@@ -48,7 +48,7 @@ const media = [...photos, ...videos, ...apps]
   .map(({ item }) => item);
 
 const mediaClass =
-  "w-full hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50";
+  "w-full hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
 
 const sizes = [
   "auto",
@@ -76,7 +76,7 @@ const sizes = [
         href={item.href}
         target="_blank"
         rel="noopener"
-        class="group block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
+        class="group pointer-events-none block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
       >
         {item.type === "photo" ? (
           <Image
