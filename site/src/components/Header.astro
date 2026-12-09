@@ -30,7 +30,7 @@ const themeToggleAriaLabel = "Toggle theme";
 
         return (
           <li class:list={[hideOnMobile && "hidden sm:block"]}>
-            <Brackets show={isActive ? "always" : "hover"}>
+            <Brackets show={isActive ? "always" : "hover"} left right>
               <a
                 href={href}
                 class="inline-block font-serif focus-visible:-skew-x-10 max-sm:hover:-skew-x-10 max-sm:aria-[current=page]:-skew-x-10"
@@ -53,7 +53,7 @@ const themeToggleAriaLabel = "Toggle theme";
   <div class="flex gap-1">
     {/* hidden when javascript is off */}
     {/* users of old browsers lacking the requisite media query and some script blockers will still see it, but it will be non-functioning */}
-    <Brackets class="noscript:hidden">
+    <Brackets left right class="noscript:hidden">
       <button
         type="button"
         data-theme-toggle
@@ -68,7 +68,7 @@ const themeToggleAriaLabel = "Toggle theme";
     </Brackets>
 
     <div class="hidden sm:block">
-      <Brackets>
+      <Brackets left>
         <ExternalAnchor
           href="https://codeberg.org/bashar-515/me"
           label="Source code"
