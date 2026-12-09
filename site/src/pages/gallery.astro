@@ -32,7 +32,8 @@ const media = [...photos, ...videos]
   .toSorted((a, b) => a.key - b.key)
   .map(({ item }) => item);
 
-const mediaClass = "w-full hover:opacity-50 active:opacity-50";
+const mediaClass =
+  "w-full hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50";
 
 const sizes = [
   "auto",
@@ -56,31 +57,35 @@ const sizes = [
     class="grid grid-cols-1 sm:grid-cols-2 sm:gap-12 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
     {media.map((item) => (
-      <div class="sm:flex sm:aspect-square sm:items-center sm:justify-center">
-        <a href={item.href} target="_blank" class="contents" rel="noopener">
-          {item.type === "photo" ? (
-            <Image
-              src={item.src}
-              alt=""
-              layout="full-width"
-              {sizes}
-              class={clsx(
-                mediaClass,
-                item.src.height > item.src.width && "sm:h-full sm:w-auto",
-              )}
-            />
-          ) : (
-            <video
-              src={item.src}
-              autoplay
-              muted
-              loop
-              playsinline
-              class:list={[mediaClass, "aspect-video"]}
-            />
-          )}
-        </a>
-      </div>
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener"
+        class="group block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
+      >
+        {item.type === "photo" ? (
+          <Image
+            src={item.src}
+            alt=""
+            layout="full-width"
+            {sizes}
+            class={clsx(
+              mediaClass,
+              item.src.height > item.src.width && "sm:h-full sm:w-auto",
+            )}
+          />
+        ) : (
+          <video
+            src={item.src}
+            autoplay
+            muted
+            loop
+            playsinline
+            tabindex="-1"
+            class:list={[mediaClass, "aspect-video"]}
+          />
+        )}
+      </a>
     ))}
   </div>
 </Layout>
