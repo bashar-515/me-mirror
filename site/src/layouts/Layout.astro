@@ -46,7 +46,10 @@ const navLinks = [
         </nav>
 
         <div class="flex gap-1">
-          <button type="button">
+          <button
+            type="button"
+            class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden"
+          >
             <Brackets>
               <span
                 class="before:content-['◐'] dark:before:content-['◑'] font-serif"
@@ -57,8 +60,14 @@ const navLinks = [
           <ExternalAnchor
             href="https://codeberg.org/bashar-515/me"
             label="Source code"
+            class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden"
           >
-            <Brackets><span class="font-serif">&lt;/&gt;</span></Brackets>
+            <Brackets
+              ><span
+                class="hover:text-gray-400 focus-visible:text-gray-400 focus-visible:outline-hidden font-serif"
+                >&lt;/&gt;</span
+              ></Brackets
+            >
           </ExternalAnchor>
         </div>
       </header>
