@@ -19,9 +19,12 @@ const { title, description, previewTitle, footer } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title ? `bashar | ${title}` : "bashar"}</title>
-
     {previewTitle && <meta property="og:title" content={previewTitle} />}
     {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="bashar">
+    <meta name="twitter:card" content="summary">
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
 
     <script is:inline>
     function applyTheme() {
