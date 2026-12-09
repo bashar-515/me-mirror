@@ -7,10 +7,11 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title?: string;
   description?: string;
+  previewTitle: string;
   footer?: boolean;
 }
 
-const { title, description, footer } = Astro.props;
+const { title, description, previewTitle, footer } = Astro.props;
 ---
 
 <html lang="en" transition:animate="none">
@@ -18,6 +19,8 @@ const { title, description, footer } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title ? `bashar | ${title}` : "bashar"}</title>
+
+    {previewTitle && <meta property="og:title" content={previewTitle} />}
 
     <script is:inline>
     function applyTheme() {
