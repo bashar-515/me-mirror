@@ -51,7 +51,7 @@ const themeToggleAriaLabel = "Toggle theme";
         class="hover:text-gray-400 focus-visible:text-gray-400"
       >
         <span
-          class="system:before:content-['◓'] system:dark:before:content-['◒'] font-serif before:content-['◐'] dark:before:content-['◑']"
+          class="font-serif before:content-['◐'] dark:before:content-['◑']"
         ></span>
       </button>
     </Brackets>
@@ -72,8 +72,6 @@ document.addEventListener("astro:page-load", () => {
   document
     .querySelector<HTMLButtonElement>("[data-theme-toggle]")
     ?.addEventListener("click", () => {
-      document.documentElement.classList.remove("system");
-
       window.theme = document.documentElement.classList.toggle("dark")
         ? "dark"
         : "light";
