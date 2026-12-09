@@ -4,10 +4,8 @@ import ExternalAnchor from "./ExternalAnchor.astro";
 
 const navLinks = [
   { href: "/", label: "index" },
-  { href: "/gallery", label: "gallery" },
+  { href: "/gallery/", label: "gallery" },
 ];
-
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const themeToggleAriaLabel = "Toggle theme";
 ---
@@ -24,7 +22,7 @@ const themeToggleAriaLabel = "Toggle theme";
   <nav class="ml-auto">
     <ul class="flex gap-1">
       {navLinks.map(({ href, label }) => {
-        const isActive = href === pathname;
+        const isActive = href === Astro.url.pathname;
 
         return (
           <li>
