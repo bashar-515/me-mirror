@@ -8,5 +8,6 @@ catalog:
   "@me/paths": workspace:*
   "@types/node": ^26.6.11
   astro: ^7.4.13
+  typescript: ^6.0.3
 
 catalogMode: strict
