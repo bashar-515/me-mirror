@@ -23,6 +23,11 @@ const { title, description } = Astro.props;
           (!("theme" in localStorage) &&
             window.matchMedia("(prefers-color-scheme: dark)").matches),
       );
+
+      document.documentElement.classList.toggle(
+        "system",
+        !("theme" in localStorage),
+      );
     }
 
     applyTheme();
