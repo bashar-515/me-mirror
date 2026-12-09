@@ -1,5 +1,52 @@
 ---
+import { Image } from "astro:assets";
+import clsx from "clsx";
 import Layout from "../layouts/Layout.astro";
+
+type Media =
+  | { type: "photo"; src: ImageMetadata }
+  | { type: "video"; src: string };
+
+const photos = Object.values(
+  import.meta.glob<ImageMetadata>("../assets/photos/jpg/*.jpg", {
+    eager: true,
+    import: "default",
+  }),
+).map((src): Media => ({ type: "photo", src }));
+
+const videos = Object.values(
+  import.meta.glob<string>("../assets/videos/mp4/*.mp4", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+).map((src): Media => ({ type: "video", src }));
+
+const media = [...photos, ...videos]
+  .map((item) => ({ item, key: Math.random() }))
+  .toSorted((a, b) => a.key - b.key)
+  .map(({ item }) => item);
+
+const mediaClass = clsx("w-full sm:aspect-square sm:object-contain");
 ---
 
-<Layout title="gallery" description="things I've made." />
+<Layout title="gallery" description="things I've made.">
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 sm:gap-12 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+  >
+    {media.map((item) =>
+      item.type === "photo" ? (
+        <Image src={item.src} alt="" layout="full-width" class={mediaClass} />
+      ) : (
+        <video
+          src={item.src}
+          autoplay
+          muted
+          loop
+          playsinline
+          class:list={[mediaClass, "aspect-video"]}
+        />
+      ),
+    )}
+  </div>
+</Layout>
