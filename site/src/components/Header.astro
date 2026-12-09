@@ -15,9 +15,9 @@ const themeToggleAriaLabel = "Toggle theme";
 >
   <a
     href="/"
-    data-active={Astro.url.pathname === "/" || undefined}
+    aria-current={Astro.url.pathname === "/" ? "page" : undefined}
     aria-label="Bashar"
-    class="font-mono text-2xl hover:italic focus-visible:italic focus-visible:outline-hidden max-sm:data-active:italic"
+    class="font-mono text-2xl hover:italic focus-visible:italic focus-visible:outline-hidden max-sm:aria-[current=page]:italic"
   >
     <span class="sm:hidden">bshr</span>
     <span class="hidden sm:inline">bashar</span></a
