@@ -1,16 +1,17 @@
----
-interface Props {
-  showOnHover?: boolean;
-}
+<span class="inline-flex">
+  <span class="peer order-2"><slot /></span>
 
-const { showOnHover = false } = Astro.props;
+  <span
+    aria-hidden="true"
+    class="invisible order-1 peer-hover:visible peer-has-focus-visible:visible"
+  >
+    [&nbsp;
+  </span>
 
-const bracketClass = [
-  "invisible",
-  { "group-hover:visible group-focus-visible:visible": showOnHover },
-];
----
-
-<span aria-hidden="true" class:list={bracketClass}>[ </span>
-<slot />
-<span aria-hidden="true" class:list={bracketClass}> ]</span>
+  <span
+    aria-hidden="true"
+    class="invisible order-3 peer-hover:visible peer-has-focus-visible:visible"
+  >
+    &nbsp;]
+  </span>
+</span>

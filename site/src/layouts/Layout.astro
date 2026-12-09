@@ -28,9 +28,9 @@ const navLinks = [
             {navLinks.map(({ href, label }) => {
               return (
                 <li>
-                  <a href={href} class="group">
-                    <Brackets showOnHover>{label}</Brackets>
-                  </a>
+                  <Brackets>
+                    <a href={href}>{label}</a>
+                  </Brackets>
                 </li>
               );
             })}
