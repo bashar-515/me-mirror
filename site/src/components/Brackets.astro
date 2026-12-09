@@ -1,11 +1,13 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import clsx from "clsx";
 
 interface Props {
   showOnHover?: boolean;
+  class?: HTMLAttributes<"span">["class"];
 }
 
-const { showOnHover = false } = Astro.props;
+const { showOnHover = false, class: className } = Astro.props;
 
 const bracketClass = clsx(
   "invisible font-mono select-none peer-has-[[aria-current=page]]:visible",
@@ -15,7 +17,7 @@ const bracketClass = clsx(
 );
 ---
 
-<span class="inline-flex">
+<span class:list={["inline-flex", className]}>
   <span class="peer order-2 *:focus-visible:outline-hidden"><slot /></span>
 
   <span aria-hidden="true" class:list={["order-1", bracketClass]}>

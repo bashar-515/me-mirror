@@ -42,7 +42,9 @@ const themeToggleAriaLabel = "Toggle theme";
   </nav>
 
   <div class="flex gap-1">
-    <Brackets>
+    {/* hidden when javascript is off */}
+    {/* users of old browsers lacking the requisite media query and some script blockers will still see it, but it will be non-functioning */}
+    <Brackets class="noscript:hidden">
       <button
         type="button"
         data-theme-toggle
