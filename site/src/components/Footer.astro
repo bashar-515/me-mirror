@@ -22,22 +22,24 @@ const links = [
 ];
 ---
 
-<footer
-  class="mx-8 flex flex-col-reverse border-t border-b border-b-transparent py-1 sm:mx-6 sm:flex-row sm:px-3"
->
-  <p class="mr-auto font-serif text-xs italic">thanks for stopping by :)</p>
+<div data-nosnippet class="contents">
+  <footer
+    class="mx-8 flex flex-col-reverse border-t border-b border-b-transparent py-1 sm:mx-6 sm:flex-row sm:px-3"
+  >
+    <p class="mr-auto font-serif text-xs italic">thanks for stopping by :)</p>
 
-  <div class="flex flex-wrap gap-x-2">
-    {links.map(({ href, label, slot }) => {
-      return (
-        <ExternalAnchor
-          href={href}
-          label={label}
-          class="text-sm hover:underline focus-visible:underline focus-visible:outline-none active:underline"
-        >
-          {slot}
-        </ExternalAnchor>
-      );
-    })}
-  </div>
-</footer>
+    <div class="flex flex-wrap gap-x-2">
+      {links.map(({ href, label, slot }) => {
+        return (
+          <ExternalAnchor
+            href={href}
+            label={label}
+            class="text-sm hover:underline focus-visible:underline focus-visible:outline-none active:underline"
+          >
+            {slot}
+          </ExternalAnchor>
+        );
+      })}
+    </div>
+  </footer>
+</div>
