@@ -8,6 +8,13 @@
   "formatter": {
     "indentStyle": "space"
   },
+  "linter": {
+    "rules": {
+      "nursery": {
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" }
+      }
+    }
+  },
   "html": {
     "experimentalFullSupportEnabled": true,
     "formatter": {
