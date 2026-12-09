@@ -1,8 +1,16 @@
 ---
-const bracketClass: string =
-  "invisible group-hover:visible group-focus-visible:visible";
+interface Props {
+  showOnHover?: boolean;
+}
+
+const { showOnHover = false } = Astro.props;
+
+const bracketClass = [
+  "invisible",
+  { "group-hover:visible group-focus-visible:visible": showOnHover },
+];
 ---
 
-<span aria-hidden="true" class={bracketClass}>[ </span>
+<span aria-hidden="true" class:list={bracketClass}>[ </span>
 <slot />
-<span aria-hidden="true" class={bracketClass}> ]</span>
+<span aria-hidden="true" class:list={bracketClass}> ]</span>
