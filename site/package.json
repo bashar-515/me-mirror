@@ -9,7 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@me/paths": "catalog:",
+    "@me/paths": "workspace:*",
     "astro": "catalog:"
   }
 }

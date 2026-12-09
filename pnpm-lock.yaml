@@ -186,9 +186,6 @@ catalogs:
     '@biomejs/biome':
       specifier: 2.6.9
       version: 2.6.9
-    '@me/paths':
-      specifier: workspace:*
-      version: workspace:*
     '@types/node':
       specifier: ^26.6.11
       version: 26.6.11
@@ -219,7 +216,7 @@ importers:
   site:
     dependencies:
       '@me/paths':
-        specifier: 'catalog:'
+        specifier: workspace:*
         version: link:../packages/paths
       astro:
         specifier: 'catalog:'
