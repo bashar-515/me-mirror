@@ -5,12 +5,21 @@ import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
+const hello = process.env.PORTLESS_URL_HELLO_ME;
+
 // https://astro.build/config
 export default defineConfig({
   site,
   base,
   trailingSlash: "always",
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+      proxy: hello
+        ? { "/hello": { target: hello, changeOrigin: true, ws: true } }
+        : undefined,
+    },
+  },
   integrations: [
     {
       name: "copy-media",

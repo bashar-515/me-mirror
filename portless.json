@@ -1,0 +1,6 @@
+{
+  "apps": {
+    "site": { "name": "me" },
+    "apps/hello": { "name": "hello.me" }
+  }
+}
