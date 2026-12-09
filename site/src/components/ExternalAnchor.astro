@@ -12,7 +12,7 @@ const { href, label, class: className } = Astro.props;
 const ariaLabel = `${label} (opens in new tab)`;
 ---
 
-<!-- biome-ignore lint/a11y/useAnchorContent: aria-label provides screen reader accessible content -->
+{/* biome-ignore lint/a11y/useAnchorContent: aria-label provides screen reader accessible content */}
 <a
   href={href}
   target="_blank"
