@@ -10,7 +10,13 @@ interface Props {
 const { href, label, class: className } = Astro.props;
 ---
 
-<a href={href} target="_blank" rel="noopener" class:list={[className]}>
-  <span class="sr-only select-none">{label} (opens in new tab)</span>
-  <span aria-hidden="true"><slot /></span>
+<!-- biome-ignore lint/a11y/useAnchorContent:  aria-label provides screen reader accessible content -->
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label={`${label} (opens in new tab)`}
+  class:list={[className]}
+>
+  <slot />
 </a>
