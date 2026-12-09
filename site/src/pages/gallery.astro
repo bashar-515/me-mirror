@@ -1,12 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import { basename } from "node:path";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import clsx from "clsx";
 import Layout from "../layouts/Layout.astro";
 
 type Media =
   | { type: "photo"; src: ImageMetadata; href: string }
-  | { type: "video"; src: string; href: string };
+  | { type: "video"; src: string; href: string }
+  | { type: "app"; App: AstroComponentFactory; href: string };
 
 const photos = Object.entries(
   import.meta.glob<ImageMetadata>("../assets/photos/jpg/*.jpg", {
@@ -27,7 +29,20 @@ const videos = Object.entries(
   ([path, src]): Media => ({ type: "video", src, href: `/${basename(path)}` }),
 );
 
-const media = [...photos, ...videos]
+const apps = Object.entries(
+  import.meta.glob<AstroComponentFactory>("../../../apps/*/src/App.astro", {
+    eager: true,
+    import: "default",
+  }),
+).map(
+  ([path, App]): Media => ({
+    type: "app",
+    App,
+    href: `/${path.split("/").at(-3)}/`,
+  }),
+);
+
+const media = [...photos, ...videos, ...apps]
   .map((item) => ({ item, key: Math.random() }))
   .toSorted((a, b) => a.key - b.key)
   .map(({ item }) => item);
@@ -74,6 +89,10 @@ const sizes = [
               item.src.height > item.src.width && "sm:h-full sm:w-auto",
             )}
           />
+        ) : item.type === "app" ? (
+          <div class:list={[mediaClass, "aspect-video"]}>
+            <item.App />
+          </div>
         ) : (
           <video
             src={item.src}
