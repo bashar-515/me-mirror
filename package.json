@@ -1,13 +1,13 @@
 {
-	"private": true,
-	"packageManager": "pnpm@12.23.0",
-	"scripts": {
-		"dev": "pnpm run --filter site dev",
-		"build": "rm -rf dist && pnpm -r build",
-		"format": "biome check --write"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "catalog:",
-		"typescript": "catalog:"
-	}
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm run --filter site dev",
+    "build": "rm -rf dist && pnpm -r build",
+    "format": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "typescript": "catalog:"
+  }
 }

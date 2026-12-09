@@ -1,9 +1,9 @@
 {
-	"name": "@me/paths",
-	"private": true,
-	"type": "module",
-	"exports": "./index.ts",
-	"devDependencies": {
-		"@types/node": "catalog:"
-	}
+  "name": "@me/paths",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
 }
