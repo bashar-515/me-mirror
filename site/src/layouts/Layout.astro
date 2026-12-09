@@ -1,4 +1,5 @@
 ---
+import Brackets from "../components/Brackets.astro";
 import ExternalAnchor from "../components/ExternalAnchor.astro";
 import "../styles/global.css";
 
@@ -27,7 +28,9 @@ const navLinks = [
             {navLinks.map(({ href, label }) => {
               return (
                 <li>
-                  <a href={href}>{label}</a>
+                  <a href={href}>
+                    <Brackets>{label}</Brackets>
+                  </a>
                 </li>
               );
             })}
@@ -36,14 +39,18 @@ const navLinks = [
 
         <div class="flex gap-1">
           <button type="button">
-            <span class="before:content-['◐'] dark:before:content-['◑']"></span>
+            <Brackets
+              ><span
+                class="before:content-['◐'] dark:before:content-['◑']"
+              ></span></Brackets
+            >
           </button>
 
           <ExternalAnchor
             href="https://codeberg.org/bashar-515/me"
             label="Source code"
           >
-            &lt;/&gt;
+            <Brackets>&lt;/&gt;</Brackets>
           </ExternalAnchor>
         </div>
       </header>
