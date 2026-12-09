@@ -12,6 +12,7 @@
     "@me/paths": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "astro": "catalog:",
+    "clsx": "catalog:",
     "tailwindcss": "catalog:"
   }
 }
