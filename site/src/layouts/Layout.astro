@@ -33,7 +33,9 @@ const navLinks = [
               return (
                 <li>
                   <Brackets showOnHover>
-                    <a href={href}>{label}</a>
+                    <a href={href} class="font-serif">
+                      {label}
+                    </a>
                   </Brackets>
                 </li>
               );
@@ -45,7 +47,7 @@ const navLinks = [
           <button type="button">
             <Brackets>
               <span
-                class="before:content-['◐'] dark:before:content-['◑']"
+                class="before:content-['◐'] dark:before:content-['◑'] font-serif"
               ></span>
             </Brackets>
           </button>
@@ -54,7 +56,7 @@ const navLinks = [
             href="https://codeberg.org/bashar-515/me"
             label="Source code"
           >
-            <Brackets>&lt;/&gt;</Brackets>
+            <Brackets><span class="font-serif">&lt;/&gt;</span></Brackets>
           </ExternalAnchor>
         </div>
       </header>
