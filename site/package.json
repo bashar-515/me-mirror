@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "catalog:",
     "@me/paths": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "astro": "catalog:",

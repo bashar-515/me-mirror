@@ -6,6 +6,7 @@ packages:
 catalogMode: strict
 
 catalog:
+  "@astrojs/sitemap": ^3.7.7
   "@biomejs/biome": 2.6.9
   "@tailwindcss/vite": ^4.3.5
   "@types/node": ^26.6.11

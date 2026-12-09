@@ -1,5 +1,6 @@
 // @ts-check
 import { cp } from "node:fs/promises";
+import sitemap from "@astrojs/sitemap";
 import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -20,5 +21,8 @@ export default defineConfig({
         },
       },
     },
+    sitemap({
+      customSitemaps: [`${site}/hello/sitemap-0.xml`],
+    }),
   ],
 });
