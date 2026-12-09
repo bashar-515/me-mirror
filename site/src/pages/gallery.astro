@@ -28,6 +28,18 @@ const media = [...photos, ...videos]
   .map(({ item }) => item);
 
 const mediaClass = clsx("w-full sm:aspect-square sm:object-contain");
+
+const sizes = [
+  "auto",
+  ...[
+    [1536, 6],
+    [1280, 5],
+    [1024, 4],
+    [768, 3],
+    [640, 2],
+  ].map(([min, cols]) => `(min-width: ${min}px) ${Math.ceil(100 / cols)}vw`),
+  "100vw",
+].join(", ");
 ---
 
 <Layout title="gallery" description="things I've made.">
@@ -36,7 +48,13 @@ const mediaClass = clsx("w-full sm:aspect-square sm:object-contain");
   >
     {media.map((item) =>
       item.type === "photo" ? (
-        <Image src={item.src} alt="" layout="full-width" class={mediaClass} />
+        <Image
+          src={item.src}
+          alt=""
+          layout="full-width"
+          {sizes}
+          class={mediaClass}
+        />
       ) : (
         <video
           src={item.src}
