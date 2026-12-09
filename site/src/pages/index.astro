@@ -16,7 +16,7 @@ const links = [
       {links.map(({ href, label, slot }) => {
         return (
           <li>
-            <ExternalAnchor href={href} label={label}>
+            <ExternalAnchor href={href} label={label} class="hover:underline">
               {slot}
             </ExternalAnchor>
           </li>
