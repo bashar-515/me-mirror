@@ -1,10 +1,13 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 ---
 
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
+    <ClientRouter />
+
     <meta charset="utf-8">
     <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
