@@ -6,6 +6,8 @@ const navLinks = [
   { href: "/", label: "index" },
   { href: "/gallery", label: "gallery" },
 ];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header
@@ -23,7 +25,11 @@ const navLinks = [
         return (
           <li>
             <Brackets showOnHover>
-              <a href={href} class="font-serif">
+              <a
+                href={href}
+                class="font-serif"
+                aria-current={href === currentPath ? "page" : undefined}
+              >
                 {label}
               </a>
             </Brackets>
