@@ -15,7 +15,8 @@ const themeToggleAriaLabel = "Toggle theme";
 >
   <a
     href="/"
-    class="font-mono text-2xl hover:italic focus-visible:italic focus-visible:outline-hidden"
+    data-active={Astro.url.pathname === "/" || undefined}
+    class="font-mono text-2xl hover:italic focus-visible:italic focus-visible:outline-hidden max-sm:data-active:italic"
     >bashar</a
   >
 
@@ -29,7 +30,7 @@ const themeToggleAriaLabel = "Toggle theme";
             <Brackets show={isActive ? "always" : "hover"}>
               <a
                 href={href}
-                class="inline-block font-serif focus-visible:-skew-x-10"
+                class="inline-block font-serif focus-visible:-skew-x-10 max-sm:hover:-skew-x-10 max-sm:aria-[current=page]:-skew-x-10"
                 aria-current={isActive ? "page" : undefined}
               >
                 {label}
