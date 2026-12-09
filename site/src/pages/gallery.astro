@@ -1,26 +1,31 @@
 ---
 import { Image } from "astro:assets";
+import { basename } from "node:path";
 import clsx from "clsx";
 import Layout from "../layouts/Layout.astro";
 
 type Media =
-  | { type: "photo"; src: ImageMetadata }
-  | { type: "video"; src: string };
+  | { type: "photo"; src: ImageMetadata; href: string }
+  | { type: "video"; src: string; href: string };
 
-const photos = Object.values(
+const photos = Object.entries(
   import.meta.glob<ImageMetadata>("../assets/photos/jpg/*.jpg", {
     eager: true,
     import: "default",
   }),
-).map((src): Media => ({ type: "photo", src }));
+).map(
+  ([path, src]): Media => ({ type: "photo", src, href: `/${basename(path)}` }),
+);
 
-const videos = Object.values(
+const videos = Object.entries(
   import.meta.glob<string>("../assets/videos/mp4/*.mp4", {
     eager: true,
     query: "?url",
     import: "default",
   }),
-).map((src): Media => ({ type: "video", src }));
+).map(
+  ([path, src]): Media => ({ type: "video", src, href: `/${basename(path)}` }),
+);
 
 const media = [...photos, ...videos]
   .map((item) => ({ item, key: Math.random() }))
@@ -48,27 +53,29 @@ const sizes = [
   >
     {media.map((item) => (
       <div class="sm:flex sm:aspect-square sm:items-center sm:justify-center">
-        {item.type === "photo" ? (
-          <Image
-            src={item.src}
-            alt=""
-            layout="full-width"
-            {sizes}
-            class={clsx(
-              mediaClass,
-              item.src.height > item.src.width && "sm:h-full sm:w-auto",
-            )}
-          />
-        ) : (
-          <video
-            src={item.src}
-            autoplay
-            muted
-            loop
-            playsinline
-            class:list={[mediaClass, "aspect-video"]}
-          />
-        )}
+        <a href={item.href} target="_blank" class="contents" rel="noopener">
+          {item.type === "photo" ? (
+            <Image
+              src={item.src}
+              alt=""
+              layout="full-width"
+              {sizes}
+              class={clsx(
+                mediaClass,
+                item.src.height > item.src.width && "sm:h-full sm:w-auto",
+              )}
+            />
+          ) : (
+            <video
+              src={item.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              class:list={[mediaClass, "aspect-video"]}
+            />
+          )}
+        </a>
       </div>
     ))}
   </div>
