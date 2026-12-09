@@ -6,6 +6,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://beesho.net",
   base,
   vite: { plugins: [tailwindcss()] },
   trailingSlash: "always",
