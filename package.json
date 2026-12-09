@@ -3,6 +3,7 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "pnpm run --filter site dev",
+    "dev:hello": "pnpm run --filter hello dev",
     "assemble": "pnpm -r build && node scripts/assemble.mjs",
     "format": "biome check --write"
   },

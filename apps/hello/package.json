@@ -1,6 +1,6 @@
 {
   "name": "hello",
-  "private": "true",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
