@@ -11,6 +11,6 @@ const { href, label, class: className } = Astro.props;
 ---
 
 <a href={href} target="_blank" rel="noopener" class:list={[className]}>
-  <span class="sr-only">{label} (opens in new tab)</span>
+  <span class="sr-only select-none">{label} (opens in new tab)</span>
   <span aria-hidden="true"><slot /></span>
 </a>
