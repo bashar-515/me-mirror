@@ -195,9 +195,6 @@ catalogs:
     astro:
       specifier: ^7.4.13
       version: 7.4.13
-    clsx:
-      specifier: ^2.1.1
-      version: 2.1.1
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
@@ -233,9 +230,6 @@ importers:
       astro:
         specifier: 'catalog:'
         version: 7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5

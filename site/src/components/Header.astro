@@ -7,7 +7,7 @@ const navLinks = [
   { href: "/gallery", label: "gallery" },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const themeToggleAriaLabel = "Toggle theme";
 ---
@@ -24,13 +24,15 @@ const themeToggleAriaLabel = "Toggle theme";
   <nav class="ml-auto">
     <ul class="flex gap-1">
       {navLinks.map(({ href, label }) => {
+        const isActive = href === pathname;
+
         return (
           <li>
-            <Brackets showOnHover>
+            <Brackets show={isActive ? "always" : "hover"}>
               <a
                 href={href}
                 class="inline-block font-serif focus-visible:-skew-x-10"
-                aria-current={href === currentPath ? "page" : undefined}
+                aria-current={isActive ? "page" : undefined}
               >
                 {label}
               </a>
