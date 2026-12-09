@@ -3,4 +3,7 @@ packages:
   - apps/*
   - packages/*
 
+catalog:
+  astro: ^7.4.13
+
 catalogMode: strict
