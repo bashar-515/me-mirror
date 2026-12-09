@@ -7,7 +7,7 @@ interface Props {
 
 const { showOnHover = false } = Astro.props;
 
-const bracketClass = clsx("invisible select-none font-mono", {
+const bracketClass = clsx("invisible font-mono select-none", {
   "peer-hover:visible peer-has-focus-visible:visible": showOnHover,
 });
 ---
