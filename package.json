@@ -1,7 +1,10 @@
 {
-  "private": true,
-  "packageManager": "pnpm@12.23.0",
-  "devDependencies": {
-    "@biomejs/biome": "catalog:"
-  }
+	"private": true,
+	"packageManager": "pnpm@12.23.0",
+	"scripts": {
+		"format": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:"
+	}
 }
