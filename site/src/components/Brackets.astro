@@ -1,14 +1,15 @@
 ---
+import clsx from "clsx";
+
 interface Props {
   showOnHover?: boolean;
 }
 
 const { showOnHover = false } = Astro.props;
 
-const bracketClass = [
-  "invisible select-none font-mono",
-  { "peer-hover:visible peer-has-focus-visible:visible": showOnHover },
-];
+const bracketClass = clsx("invisible select-none font-mono", {
+  "peer-hover:visible peer-has-focus-visible:visible": showOnHover,
+});
 ---
 
 <span class="inline-flex">
