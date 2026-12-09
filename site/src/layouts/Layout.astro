@@ -1,4 +1,5 @@
 ---
+import ExternalAnchor from "../components/ExternalAnchor.astro";
 import "../styles/global.css";
 
 const navLinks = [
@@ -37,13 +38,9 @@ const navLinks = [
           <span class="before:content-['◐'] dark:before:content-['◑']"></span>
         </button>
 
-        <a
-          href="https://codeberg.org/bashar-515/me"
-          target="_blank"
-          rel="noopener"
-        >
+        <ExternalAnchor href="https://codeberg.org/bashar-515/me">
           <span class="before:content-['</>']"></span>
-        </a>
+        </ExternalAnchor>
       </header>
 
       <main class="flex-1">
