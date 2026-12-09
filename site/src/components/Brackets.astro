@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import clsx from "clsx";
 
 interface Props {
   show?: "always" | "hover" | "never";
@@ -9,9 +10,9 @@ interface Props {
 const { show = "never", class: className } = Astro.props;
 
 const visibility = {
-  always: "visible",
-  hover: "invisible peer-hover:visible text-muted",
-  never: "invisible",
+  always: clsx("visible"),
+  hover: clsx("text-muted invisible peer-hover:visible"),
+  never: clsx("invisible"),
 }[show];
 ---
 
