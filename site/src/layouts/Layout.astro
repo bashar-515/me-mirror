@@ -19,11 +19,11 @@ const navLinks = [
 
   <body>
     <div class="flex flex-col min-h-svh">
-      <header class="px-6 py-3 border flex items-center">
+      <header class="px-6 py-3 border flex items-center gap-2">
         <a href="/" class="text-2xl font-mono hover:italic">bashar</a>
 
         <nav class="ml-auto">
-          <ul class="flex">
+          <ul class="flex gap-1">
             {navLinks.map(({ href, label }) => {
               return (
                 <li>
@@ -34,16 +34,18 @@ const navLinks = [
           </ul>
         </nav>
 
-        <button type="button">
-          <span class="before:content-['◐'] dark:before:content-['◑']"></span>
-        </button>
+        <div class="flex gap-1">
+          <button type="button">
+            <span class="before:content-['◐'] dark:before:content-['◑']"></span>
+          </button>
 
-        <ExternalAnchor
-          href="https://codeberg.org/bashar-515/me"
-          label="Source code"
-        >
-          &lt;/&gt;
-        </ExternalAnchor>
+          <ExternalAnchor
+            href="https://codeberg.org/bashar-515/me"
+            label="Source code"
+          >
+            &lt;/&gt;
+          </ExternalAnchor>
+        </div>
       </header>
 
       <main class="flex-1">
