@@ -1,1 +1,8 @@
-<span aria-hidden="true">[ </span><slot /><span aria-hidden="true"> ]</span>
+---
+const bracketClass: string =
+  "invisible group-hover:visible group-focus-visible:visible";
+---
+
+<span aria-hidden="true" class={bracketClass}>[ </span>
+<slot />
+<span aria-hidden="true" class={bracketClass}> ]</span>

@@ -28,7 +28,7 @@ const navLinks = [
             {navLinks.map(({ href, label }) => {
               return (
                 <li>
-                  <a href={href}>
+                  <a href={href} class="group">
                     <Brackets>{label}</Brackets>
                   </a>
                 </li>
@@ -38,7 +38,7 @@ const navLinks = [
         </nav>
 
         <div class="flex gap-1">
-          <button type="button">
+          <button type="button" class="group">
             <Brackets>
               <span
                 class="before:content-['◐'] dark:before:content-['◑']"
@@ -49,6 +49,7 @@ const navLinks = [
           <ExternalAnchor
             href="https://codeberg.org/bashar-515/me"
             label="Source code"
+            class="group"
           >
             <Brackets>&lt;/&gt;</Brackets>
           </ExternalAnchor>
