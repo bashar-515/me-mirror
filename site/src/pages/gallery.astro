@@ -51,7 +51,7 @@ const apps = Object.entries(
 );
 
 const className =
-  "w-full hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
+  "hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
 
 const sizes = [
   "auto",
@@ -72,7 +72,7 @@ const sizes = [
   previewTitle="bashar's gallery"
 >
   <div
-    class="grid grid-cols-1 sm:grid-cols-2 sm:gap-12 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+    class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
     {[...photos, ...videos, ...apps]
       .map((item) => ({ item, key: Math.random() }))
@@ -83,7 +83,7 @@ const sizes = [
           href={item.href}
           target="_blank"
           rel="noopener"
-          class="group pointer-events-none block outline-hidden sm:flex sm:aspect-square sm:items-center sm:justify-center"
+          class="group pointer-events-none flex aspect-square items-center justify-center outline-hidden"
         >
           {item.type === "photo" ? (
             <Image
@@ -93,11 +93,11 @@ const sizes = [
               {sizes}
               class={clsx(
                 className,
-                item.src.height > item.src.width && "sm:h-full sm:w-auto",
+                item.src.height > item.src.width ? "h-full w-auto" : "w-full",
               )}
             />
           ) : item.type === "app" ? (
-            <div class:list={[className, "aspect-video"]}>
+            <div class:list={[className, "aspect-video w-full"]}>
               <item.App />
             </div>
           ) : (
@@ -108,7 +108,7 @@ const sizes = [
               loop
               playsinline
               tabindex="-1"
-              class:list={[className, "aspect-video"]}
+              class:list={[className, "max-h-full max-w-full"]}
             />
           )}
         </a>
