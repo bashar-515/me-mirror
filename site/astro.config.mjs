@@ -60,6 +60,7 @@ export default defineConfig({
     },
     sitemap({
       customSitemaps: [
+        `${site}/art/sitemap-0.xml`,
         `${site}/bpm/sitemap-0.xml`,
         `${site}/ctrl/sitemap-0.xml`,
       ],
