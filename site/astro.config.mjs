@@ -6,9 +6,15 @@ import { base, site } from "@me/paths";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-const apps = readdirSync("../apps", { withFileTypes: true })
+const origins = readdirSync("../apps", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
+  .map((entry) => entry.name)
+  .flatMap((app) => {
+    const origin = process.env[`PORTLESS_URL_${app.toUpperCase()}_ME`];
+    return origin ? [{ app, origin }] : [];
+  });
+
+const proxy = ["1", "true"].includes(process.env.PROXY ?? "");
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,13 +24,10 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
-      {
+      !proxy && {
         name: "redirect-apps",
         configureServer(server) {
-          for (const app of apps) {
-            const origin = process.env[`PORTLESS_URL_${app.toUpperCase()}_ME`];
-
-            if (!origin) continue;
+          for (const { app, origin } of origins) {
             server.middlewares.use(`/${app}`, (req, res) => {
               res.writeHead(302, { Location: `${origin}${req.originalUrl}` });
               res.end();
@@ -33,6 +36,16 @@ export default defineConfig({
         },
       },
     ],
+    server: {
+      proxy: proxy
+        ? Object.fromEntries(
+            origins.map(({ app, origin }) => [
+              `/${app}`,
+              { target: origin, changeOrigin: true, ws: true },
+            ]),
+          )
+        : undefined,
+    },
   },
   integrations: [
     {

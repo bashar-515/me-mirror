@@ -3,6 +3,7 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "FORCE_COLOR=1 portless",
+    "dev:proxy": "PROXY=1 FORCE_COLOR=1 portless",
     "assemble": "pnpm -r build && node scripts/assemble.mjs",
     "format": "biome check --write"
   },
