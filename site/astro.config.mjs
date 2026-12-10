@@ -3,6 +3,7 @@ import { readdirSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
 import { base, site } from "@me/paths";
+import fonts from "@me/theme/fonts";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
@@ -61,4 +62,5 @@ export default defineConfig({
       customSitemaps: [`${site}/hello/sitemap-0.xml`],
     }),
   ],
+  fonts,
 });

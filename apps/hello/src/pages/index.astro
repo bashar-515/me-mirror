@@ -2,6 +2,7 @@
 import { title } from "@me/paths";
 import App from "../App.astro";
 import "../styles/global.css";
+import { Font } from "astro:assets";
 import theme from "@me/theme";
 ---
 
@@ -9,6 +10,7 @@ import theme from "@me/theme";
   <head>
     <meta charset="utf-8">
     <script is:inline set:html={theme} />
+    <Font cssVariable="--font-pinyon-script" preload />
     <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width">
     <meta name="generator" content={Astro.generator}>

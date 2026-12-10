@@ -19,3 +19,7 @@
     color-scheme: dark;
   }
 }
+
+@theme inline {
+  --font-script: var(--font-pinyon-script);
+}
