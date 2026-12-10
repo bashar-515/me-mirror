@@ -15,7 +15,7 @@ export async function GET({ url }: RequestEvent) {
 			xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 			xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 		>
-    <url><loc>${new URL(resolve("/"), url)}</loc></url>
+      <url><loc>${new URL(resolve("/"), url)}</loc></url>
 		</urlset>`.trim(),
     {
       headers: {
