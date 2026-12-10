@@ -1,0 +1,9 @@
+{
+  "name": "@me/theme",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./theme.css": "./theme.css"
+  }
+}

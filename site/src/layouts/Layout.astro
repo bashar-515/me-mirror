@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { title } from "@me/paths";
+import theme from "@me/theme";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
@@ -28,40 +29,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary">
     <meta property="og:url" content={url}>
 
-    <script is:inline>
-    {
-      const applyTheme = () => {
-        let theme = window.theme;
-
-        try {
-          theme = localStorage.theme;
-        } catch {}
-
-        document.documentElement.classList.toggle(
-          "dark",
-          theme === "dark" ||
-            (theme !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches),
-        );
-      };
-
-      applyTheme();
-
-      document.addEventListener("astro:after-swap", applyTheme);
-
-      addEventListener("pageshow", (event) => event.persisted && applyTheme());
-      addEventListener("storage", applyTheme);
-
-      // Safari < 14 can't listen for system theme changes
-      // it updates on reload instead
-      try {
-        matchMedia("(prefers-color-scheme: dark)").addEventListener(
-          "change",
-          applyTheme,
-        );
-      } catch {}
-    }
-    </script>
+    <script is:inline set:html={theme} />
 
     <ClientRouter />
 

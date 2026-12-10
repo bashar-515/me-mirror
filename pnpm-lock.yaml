@@ -249,6 +249,8 @@ importers:
         specifier: 'catalog:'
         version: 26.6.11
 
+  packages/theme: {}
+
   site:
     dependencies:
       '@astrojs/sitemap':
@@ -257,6 +259,9 @@ importers:
       '@me/paths':
         specifier: workspace:*
         version: link:../packages/paths
+      '@me/theme':
+        specifier: workspace:*
+        version: link:../packages/theme
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
