@@ -13,6 +13,7 @@
     "@me/paths": "workspace:*",
     "@me/theme": "workspace:*",
     "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
     "astro": "catalog:",
     "tailwindcss": "catalog:"
   }
