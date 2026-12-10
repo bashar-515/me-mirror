@@ -2,7 +2,7 @@
 import { readdirSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
-import { base, site } from "@me/paths";
+import { baseWithTrailingSlash, site } from "@me/paths";
 import fonts from "@me/theme/fonts";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -20,7 +20,7 @@ const proxy = ["1", "true"].includes(process.env.PROXY ?? "");
 // https://astro.build/config
 export default defineConfig({
   site,
-  base,
+  base: baseWithTrailingSlash,
   trailingSlash: "always",
   vite: {
     plugins: [

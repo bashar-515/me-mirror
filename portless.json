@@ -1,6 +1,7 @@
 {
   "apps": {
     "site": { "name": "me" },
-    "apps/ctrl": { "name": "ctrl.me" }
+    "apps/ctrl": { "name": "ctrl.me" },
+    "apps/bpm": { "name": "bpm.me" }
   }
 }

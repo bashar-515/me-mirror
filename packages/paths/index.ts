@@ -8,7 +8,9 @@ const [, ...rest] = relative(
 
 const path = rest.join("/");
 
-export const base = path ? `/${path}/` : "/";
+export const base: "" | `/${string}` = path ? `/${path}` : "";
+export const baseWithTrailingSlash = `${base}/`;
+
 export const site = "https://beesho.net";
 
 export const title = (pathname: string) => {
