@@ -2,11 +2,13 @@
 import { title } from "@me/paths";
 import App from "../App.astro";
 import "../styles/global.css";
+import theme from "@me/theme";
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script is:inline set:html={theme} />
     <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width">
     <meta name="generator" content={Astro.generator}>

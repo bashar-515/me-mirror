@@ -11,6 +11,7 @@
   "dependencies": {
     "@astrojs/sitemap": "catalog:",
     "@me/paths": "workspace:*",
+    "@me/theme": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "astro": "catalog:",
     "tailwindcss": "catalog:"
