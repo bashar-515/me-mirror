@@ -59,7 +59,7 @@ export default defineConfig({
       },
     },
     sitemap({
-      customSitemaps: [`${site}/hello/sitemap-0.xml`],
+      customSitemaps: [`${site}/ctrl/sitemap-0.xml`],
     }),
   ],
   fonts,
