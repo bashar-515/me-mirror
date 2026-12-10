@@ -5,7 +5,6 @@
   "exports": {
     ".": "./index.ts",
     "./fonts": "./fonts/index.ts",
-    "./Fonts.astro": "./Fonts.astro",
     "./theme.css": "./theme.css"
   },
   "peerDependencies": {
