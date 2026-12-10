@@ -84,7 +84,7 @@ const sizes = [
           href={item.href}
           target="_blank"
           rel="noopener"
-          class="group pointer-events-none flex aspect-square items-center justify-center outline-hidden"
+          class="group @container pointer-events-none flex aspect-square items-center justify-center outline-hidden"
         >
           {item.type === "photo" ? (
             <Image
@@ -98,7 +98,7 @@ const sizes = [
               )}
             />
           ) : item.type === "app" ? (
-            <div class:list={[className, "aspect-video w-full"]}>
+            <div class={className}>
               <item.App />
             </div>
           ) : (
