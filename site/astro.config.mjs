@@ -1,53 +1,16 @@
 // @ts-check
-import { readdirSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
-import { baseWithTrailingSlash, site } from "@me/paths";
-import fonts from "@me/theme/fonts";
+import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
-
-const origins = readdirSync("../apps", { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .flatMap((app) => {
-    const origin = process.env[`PORTLESS_URL_${app.toUpperCase()}_ME`];
-    return origin ? [{ app, origin }] : [];
-  });
-
-const proxy = ["1", "true"].includes(process.env.PROXY ?? "");
+import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site,
-  base: baseWithTrailingSlash,
+  site: "https://beesho.net",
+  outDir: "../dist",
   trailingSlash: "always",
-  vite: {
-    plugins: [
-      tailwindcss(),
-      !proxy && {
-        name: "redirect-apps",
-        configureServer(server) {
-          for (const { app, origin } of origins) {
-            server.middlewares.use(`/${app}`, (req, res) => {
-              res.writeHead(302, { Location: `${origin}${req.originalUrl}` });
-              res.end();
-            });
-          }
-        },
-      },
-    ],
-    server: {
-      proxy: proxy
-        ? Object.fromEntries(
-            origins.map(({ app, origin }) => [
-              `/${app}`,
-              { target: origin, changeOrigin: true, ws: true },
-            ]),
-          )
-        : undefined,
-    },
-  },
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     {
       name: "copy-media",
@@ -58,13 +21,15 @@ export default defineConfig({
         },
       },
     },
-    sitemap({
-      customSitemaps: [
-        `${site}/art/sitemap-0.xml`,
-        `${site}/bpm/sitemap-0.xml`,
-        `${site}/ctrl/sitemap-0.xml`,
-      ],
-    }),
+    sitemap(),
+    svelte(),
   ],
-  fonts,
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Pinyon Script",
+      cssVariable: "--font-pinyon-script",
+      fallbacks: ["cursive"],
+    },
+  ],
 });

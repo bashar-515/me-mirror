@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import { title } from "../lib/title";
+import Script from "./Script.astro";
+
+interface Props {
+  previewTitle?: string;
+  description?: string;
+  font?: boolean;
+}
+
+const { previewTitle, description, font } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title(Astro.url.pathname)}</title>
+
+  <Script />
+
+  {font && <Font cssVariable="--font-pinyon-script" preload />}
+
+  <slot />
+
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={url}>
+  <link rel="icon" href="data:,">
+
+  {previewTitle && <meta property="og:title" content={previewTitle} />}
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="bashar">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content={url}>
+
+  <meta name="generator" content={Astro.generator}>
+</head>

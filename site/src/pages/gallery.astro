@@ -3,12 +3,14 @@ import { Image } from "astro:assets";
 import { basename } from "node:path";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import clsx from "clsx";
+import Art from "../components/apps/Art.astro";
+import Ctrl from "../components/apps/Ctrl.astro";
 import Layout from "../layouts/Layout.astro";
 
 type Thumbnail =
   | { type: "photo"; src: ImageMetadata; href: string }
   | { type: "video"; src: string; href: string }
-  | { type: "app"; App: AstroComponentFactory; href: string };
+  | { type: "app"; App: AstroComponentFactory; href: string; class: string };
 
 const photos = Object.entries(
   import.meta.glob<ImageMetadata>("../assets/photos/jpg/*.jpg", {
@@ -37,18 +39,20 @@ const videos = Object.entries(
   }),
 );
 
-const apps = Object.entries(
-  import.meta.glob<AstroComponentFactory>("../../../apps/*/src/App.astro", {
-    eager: true,
-    import: "default",
-  }),
-).map(
-  ([path, App]): Thumbnail => ({
+const apps: Thumbnail[] = [
+  {
     type: "app",
-    App,
-    href: `/${path.split("/").at(-3)}/`,
-  }),
-);
+    App: Art,
+    href: "/art/",
+    class: clsx("aspect-square w-[50%]"),
+  },
+  {
+    type: "app",
+    App: Ctrl,
+    href: "/ctrl/",
+    class: clsx("aspect-video w-full"),
+  },
+];
 
 const className =
   "hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
@@ -66,7 +70,7 @@ const sizes = [
 ].join(", ");
 ---
 
-<Layout description="things I've made." previewTitle="bashar's gallery">
+<Layout description="things I've made." previewTitle="bashar's gallery" font>
   <script is:inline>
   document.documentElement.classList.add("js");
   </script>
@@ -84,7 +88,7 @@ const sizes = [
           href={item.href}
           target="_blank"
           rel="noopener"
-          class="group @container pointer-events-none flex aspect-square items-center justify-center outline-hidden"
+          class="group pointer-events-none flex aspect-square items-center justify-center outline-hidden"
         >
           {item.type === "photo" ? (
             <Image
@@ -98,7 +102,7 @@ const sizes = [
               )}
             />
           ) : item.type === "app" ? (
-            <div class={className}>
+            <div class:list={[className, item.class]}>
               <item.App />
             </div>
           ) : (

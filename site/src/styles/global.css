@@ -1,18 +1,56 @@
 @import "tailwindcss";
-@import "@me/theme/theme.css";
 
-@source "../../../apps";
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  /* follows the system theme when javascript is off */
+  /* users of old browsers lacking the requisite media query and some script blockers always get the light theme */
+  @media (scripting: none) and (prefers-color-scheme: dark) {
+    @slot;
+  }
+}
+
+@theme {
+  --color-inferno-50: oklch(94.89% 0.025 23.59);
+  --color-inferno-100: oklch(89.89% 0.053 25.42);
+  --color-inferno-200: oklch(80.57% 0.109 26.63);
+  --color-inferno-300: oklch(72.41% 0.169 28.33);
+  --color-inferno-400: oklch(66.37% 0.221 30.15);
+  --color-inferno-500: oklch(63.24% 0.251 30.29);
+  --color-inferno-600: oklch(53.48% 0.211 30.41);
+  --color-inferno-700: oklch(43.32% 0.169 30.73);
+  --color-inferno-800: oklch(32.56% 0.124 31.43);
+  --color-inferno-900: oklch(20.97% 0.076 33.95);
+  --color-inferno-950: oklch(17.31% 0.059 36.4);
+
+  --color-malachite-50: oklch(97.78% 0.033 159.45);
+  --color-malachite-100: oklch(95.53% 0.063 158.97);
+  --color-malachite-200: oklch(91.84% 0.122 157.38);
+  --color-malachite-300: oklch(89.20% 0.177 154.69);
+  --color-malachite-400: oklch(87.31% 0.217 151.81);
+  --color-malachite-500: oklch(86.23% 0.246 148.41);
+  --color-malachite-600: oklch(72.97% 0.207 148.69);
+  --color-malachite-700: oklch(59.07% 0.166 148.95);
+  --color-malachite-800: oklch(44.01% 0.121 149.88);
+  --color-malachite-900: oklch(27.81% 0.072 151.74);
+  --color-malachite-950: oklch(22.54% 0.056 153.73);
+}
 
 @theme inline {
   --color-muted: var(--muted);
+  --font-script: var(--font-pinyon-script);
 }
 
 @layer base {
   :root {
+    color-scheme: light;
     --muted: var(--color-gray-400);
   }
 
   :root.dark {
+    color-scheme: dark;
     --muted: var(--color-gray-600);
   }
 

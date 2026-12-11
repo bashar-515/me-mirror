@@ -1,45 +1,23 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { title } from "@me/paths";
-import theme from "@me/theme";
-import Header from "../components/Header.astro";
-import "../styles/global.css";
-import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
 
 interface Props {
-  description?: string;
   previewTitle: string;
+  description?: string;
+  font?: boolean;
   footer?: boolean;
 }
 
-const { description, previewTitle, footer } = Astro.props;
-
-const url = new URL(Astro.url.pathname, Astro.site);
+const { description, previewTitle, font, footer } = Astro.props;
 ---
 
 <html lang="en" transition:animate="none">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <Font cssVariable="--font-pinyon-script" preload />
-    <title>{title(Astro.url.pathname)}</title>
-    {previewTitle && <meta property="og:title" content={previewTitle} />}
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="bashar">
-    <meta name="twitter:card" content="summary">
-    <meta property="og:url" content={url}>
-
-    <script is:inline set:html={theme} />
-
+  <Head description={description} previewTitle={previewTitle} font={font}>
     <ClientRouter />
-
-    {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={url}>
-    <link rel="icon" href="data:,">
-    <meta name="generator" content={Astro.generator}>
-  </head>
+  </Head>
 
   <body class="min-w-fit">
     <Header />

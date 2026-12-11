@@ -1,10 +1,5 @@
-declare global {
-  interface Window {
-    theme?: "dark" | "light";
-  }
-}
-
-export default `(${() => {
+<script is:inline>
+{
   const applyTheme = () => {
     let theme = window.theme;
 
@@ -22,7 +17,7 @@ export default `(${() => {
 
   applyTheme();
 
-  document.addEventListener("astro:after-swap", applyTheme); // no-op outside Astro; only Astro's client router fires this event
+  document.addEventListener("astro:after-swap", applyTheme);
 
   addEventListener("pageshow", (event) => event.persisted && applyTheme());
   addEventListener("storage", applyTheme);
@@ -35,4 +30,5 @@ export default `(${() => {
       applyTheme,
     );
   } catch {}
-}})()`;
+}
+</script>
