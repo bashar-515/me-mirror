@@ -3,7 +3,7 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "pnpm --filter site build",
-    "dev": "FORCE_COLOR=1 portless",
+    "dev": "FORCE_COLOR=1 PORTLESS_PORT=1355 PORTLESS_HTTPS=0 portless",
     "format": "biome check --write"
   },
   "devDependencies": {
