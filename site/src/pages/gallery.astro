@@ -8,9 +8,41 @@ import Ctrl from "../components/apps/Ctrl.astro";
 import Layout from "../layouts/Layout.astro";
 
 type Thumbnail =
+  | { type: "app"; App: AstroComponentFactory; href: string; class: string }
+  | { type: "illustration"; src: string; href?: string; title?: string }
   | { type: "photo"; src: ImageMetadata; href: string }
-  | { type: "video"; src: string; href: string }
-  | { type: "app"; App: AstroComponentFactory; href: string; class: string };
+  | { type: "video"; src: string; href: string };
+
+const apps: Thumbnail[] = [
+  {
+    type: "app",
+    App: Art,
+    href: "/art/",
+    class: clsx("aspect-square w-[50%]"),
+  },
+  {
+    type: "app",
+    App: Ctrl,
+    href: "/ctrl/",
+    class: clsx("aspect-video w-full"),
+  },
+];
+
+const illustrations = Object.entries(
+  import.meta.glob<string>("../assets/illustrations/svg/*.svg", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+).map(([path, src]): Thumbnail => {
+  const title = basename(path, ".svg");
+
+  return {
+    type: "illustration",
+    src,
+    title: title.charAt(0).toUpperCase() + title.slice(1),
+  };
+});
 
 const photos = Object.entries(
   import.meta.glob<ImageMetadata>("../assets/photos/jpg/*.jpg", {
@@ -39,21 +71,6 @@ const videos = Object.entries(
   }),
 );
 
-const apps: Thumbnail[] = [
-  {
-    type: "app",
-    App: Art,
-    href: "/art/",
-    class: clsx("aspect-square w-[50%]"),
-  },
-  {
-    type: "app",
-    App: Ctrl,
-    href: "/ctrl/",
-    class: clsx("aspect-video w-full"),
-  },
-];
-
 const className =
   "hover:opacity-50 active:opacity-50 group-focus-visible:opacity-50 pointer-events-auto";
 
@@ -74,7 +91,7 @@ const sizes = [
   <div
     class="grid grid-cols-1 gap-12 select-none sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
   >
-    {[...photos, ...videos, ...apps]
+    {[...apps, ...illustrations, ...photos, ...videos]
       .map((item) => ({ item, key: Math.random() }))
       .toSorted((a, b) => a.key - b.key)
       .map(({ item }) => item)
@@ -85,7 +102,21 @@ const sizes = [
           rel="noopener"
           class="group pointer-events-none flex aspect-square items-center justify-center outline-hidden"
         >
-          {item.type === "photo" ? (
+          {item.type === "app" ? (
+            <div class:list={[className, item.class]}>
+              <item.App />
+            </div>
+          ) : item.type === "illustration" ? (
+            <img
+              src={item.src}
+              alt=""
+              title={item.title}
+              class={clsx(
+                item.href ? className : "pointer-events-auto",
+                "h-full object-contain dark:invert",
+              )}
+            />
+          ) : item.type === "photo" ? (
             <Image
               src={item.src}
               alt=""
@@ -96,10 +127,6 @@ const sizes = [
                 item.src.height > item.src.width ? "h-full w-auto" : "w-full",
               )}
             />
-          ) : item.type === "app" ? (
-            <div class:list={[className, item.class]}>
-              <item.App />
-            </div>
           ) : (
             <video
               src={item.src}
@@ -108,7 +135,7 @@ const sizes = [
               loop
               playsinline
               tabindex="-1"
-              class:list={[className, "max-h-full max-w-full"]}
+              class={clsx(className, "max-h-full max-w-full")}
             />
           )}
         </a>

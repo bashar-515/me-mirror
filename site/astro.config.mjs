@@ -16,6 +16,10 @@ export default defineConfig({
       name: "copy-media",
       hooks: {
         "astro:config:setup": async () => {
+          await cp("src/assets/illustrations/svg", "public", {
+            recursive: true,
+          });
+
           await cp("src/assets/photos/jpg", "public", { recursive: true });
           await cp("src/assets/videos/mp4", "public", { recursive: true });
         },
