@@ -4,7 +4,6 @@ import { basename } from "node:path";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import clsx from "clsx";
 import Art from "../components/apps/Art.astro";
-import Ctrl from "../components/apps/Ctrl.astro";
 import Layout from "../layouts/Layout.astro";
 
 type Thumbnail =
@@ -19,12 +18,6 @@ const apps: Thumbnail[] = [
     App: Art,
     href: "/art/",
     class: clsx("aspect-square w-[50%]"),
-  },
-  {
-    type: "app",
-    App: Ctrl,
-    href: "/ctrl/",
-    class: clsx("aspect-video w-full"),
   },
 ];
 

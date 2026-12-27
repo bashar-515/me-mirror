@@ -1,10 +1,14 @@
+---
+import clsx from "clsx";
+---
+
 <div class="@container size-full">
   <div
-    class:list={[
-      "flex size-full items-center justify-center border border-current font-mono text-[18cqw] select-none",
-      "text-amber-700",
-      "dark:text-amber-300",
-    ]}
+    class={clsx(
+      "font-script flex size-full items-center justify-center rounded-xs text-[24cqw] select-none",
+      "bg-inferno-800 text-malachite-500",
+      "dark:bg-malachite-200 dark:text-inferno-700",
+    )}
   >
     art!
   </div>
